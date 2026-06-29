@@ -1,0 +1,33 @@
+meta:
+  skill_id: docx_converter
+  schema_version: "1.0"
+  skill_version: 1.0.0
+  evolve_enabled: true
+  evolution_budget:
+    monthly_limit: 10
+    rollback_limit: 3
+    used_this_month: 0
+    rollback_used: 0
+  evolvable_points:
+    - point_id: p1
+      pointer: "/evolvable_section/extend_prompts"
+      type: "array"
+      allowed_ops: ["APPEND", "REMOVE_BY_ID", "SET_ENABLED"]
+      max_length: 20
+evolvable_section:
+  runtime_params:
+    max_retry: 3
+    timeout_seconds: 60
+  extend_prompts:
+    - prompt_id: docx_keep_heading_hierarchy
+      content: "保留 Word 文档的标题层级，h1 对应 Heading 1，h2 对应 Heading 2"
+      source: manual
+      enabled: true
+    - prompt_id: docx_table_to_div
+      content: "将 Word 表格转换为 div 布局而非原生 table 标签，便于响应式设计"
+      source: manual
+      enabled: true
+    - prompt_id: docx_image_base64
+      content: "图片转为 base64 内嵌，避免外部依赖和加载失败"
+      source: manual
+      enabled: true

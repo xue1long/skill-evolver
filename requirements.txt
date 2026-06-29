@@ -1,0 +1,20 @@
+# skill-evolver Python 依赖
+# Python 3.10+
+
+# MCP 协议
+mcp>=1.0.0
+fastmcp>=0.4.0
+
+# YAML 读写（保留注释）
+ruamel.yaml>=0.18.0
+
+# JSON Schema 校验
+jsonschema>=4.20.0
+
+# 向量检索
+faiss-cpu>=1.7.4
+sentence-transformers>=2.2.0
+numpy>=1.24.0
+
+# 业务可选：PyYAML（fallback for evolve.yaml 加载）
+PyYAML>=6.0

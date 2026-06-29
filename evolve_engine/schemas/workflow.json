@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://claude.local/schemas/workflow.json",
+  "title": "Workflow",
+  "description": "多 Skill 工作流定义（v5.0 实现，v4.0 仅保留 schema）",
+  "type": "object",
+  "required": ["workflow_id", "version", "steps"],
+  "properties": {
+    "workflow_id": {
+      "type": "string",
+      "description": "工作流唯一 ID"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["step_id", "skill", "input_map"],
+        "properties": {
+          "step_id": {
+            "type": "string",
+            "description": "步骤唯一 ID"
+          },
+          "skill": {
+            "type": "string",
+            "description": "要调用的 Skill ID"
+          },
+          "input_map": {
+            "type": "object",
+            "additionalProperties": {"type": "string"},
+            "description": "输入映射，值支持 {{ var }} 模板"
+          },
+          "output_as": {
+            "type": "string",
+            "description": "输出变量名，供后续步骤引用"
+          },
+          "on_failure": {
+            "enum": ["abort", "retry", "fallback", "continue"],
+            "default": "abort",
+            "description": "失败处理策略"
+          },
+          "retry_limit": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "仅当 on_failure=retry 时生效"
+          },
+          "fallback_skill": {
+            "type": "string",
+            "description": "仅当 on_failure=fallback 时生效"
+          }
+        }
+      }
+    },
+    "output": {
+      "type": "string",
+      "description": "最终输出模板，如 {{ final_report }}"
+    }
+  },
+  "additionalProperties": false
+}

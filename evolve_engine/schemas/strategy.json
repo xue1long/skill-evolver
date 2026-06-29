@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://claude.local/schemas/strategy.json",
+  "title": "Strategy",
+  "description": "策略池条目；归档后 archived=true 仍保留在主池中，可人工 revive",
+  "type": "object",
+  "required": ["strategy_id", "category", "rule", "create_time"],
+  "properties": {
+    "strategy_id": {
+      "type": "string",
+      "description": "策略唯一 ID"
+    },
+    "category": {
+      "enum": ["param_tuning", "prompt_pattern", "error_handling", "workflow"],
+      "description": "策略类别"
+    },
+    "rule": {
+      "type": "string",
+      "description": "人类可读的策略描述"
+    },
+    "applies_to": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "适用的 Skill ID 列表；空数组表示通用"
+    },
+    "evidence_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "被引用次数"
+    },
+    "success_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "应用后成功的次数"
+    },
+    "create_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_used": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "archived": {
+      "type": "boolean",
+      "default": false,
+      "description": "true 表示已归档，仍保留在主池"
+    },
+    "archive_reason": {
+      "type": "string",
+      "description": "归档原因（如 unused >180d, refs <2）"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,33 @@
+meta:
+  skill_id: pdf_extractor
+  schema_version: "1.0"
+  skill_version: 1.0.0
+  evolve_enabled: true
+  evolution_budget:
+    monthly_limit: 10
+    rollback_limit: 3
+    used_this_month: 0
+    rollback_used: 0
+  evolvable_points:
+    - point_id: p1
+      pointer: "/evolvable_section/extend_prompts"
+      type: "array"
+      allowed_ops: ["APPEND", "REMOVE_BY_ID", "SET_ENABLED"]
+      max_length: 20
+evolvable_section:
+  runtime_params:
+    max_retry: 3
+    timeout_seconds: 60
+  extend_prompts:
+    - prompt_id: pdf_skip_headers
+      content: "识别并跳过页眉页脚中的重复内容，避免冗余文本干扰"
+      source: manual
+      enabled: true
+    - prompt_id: pdf_preserve_paragraphs
+      content: "保留原始段落顺序和换行结构，便于后续处理和阅读"
+      source: manual
+      enabled: true
+    - prompt_id: pdf_filter_page_numbers
+      content: "过滤页码和章节标记（如 Page 1, -3-），不作为正文内容"
+      source: manual
+      enabled: true

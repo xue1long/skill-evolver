@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# 测试 / 缓存
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.cache
+.mypy_cache/
+.ruff_cache/
+
+# 虚拟环境
+venv/
+env/
+ENV/
+.venv/
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# 运行时数据（业务 Skill 监控日志 / FAISS 索引）
+resources/*.jsonl
+resources/vector.index
+resources/skill_ids.json
+resources/user_review_queue.jsonl
+resources/audit_log.jsonl
+
+# 业务 Skill 临时数据
+*.tmp
+*.bak
+
+# 环境
+.env
+.env.local
+*.local

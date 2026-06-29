@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://claude.local/schemas/skill_config.json",
+  "title": "Skill Config",
+  "description": "evolve.yaml 的 schema 定义；自进化引擎按此校验配置合法性",
+  "type": "object",
+  "required": ["meta", "evolvable_section"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["skill_id", "schema_version", "skill_version"],
+      "properties": {
+        "skill_id": {"type": "string"},
+        "schema_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+$"
+        },
+        "skill_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "evolve_enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "freeze_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "成功率低于此值时熔断，暂停自动进化"
+        },
+        "evolution_budget": {
+          "type": "object",
+          "properties": {
+            "monthly_limit": {"type": "integer", "minimum": 0},
+            "rollback_limit": {"type": "integer", "minimum": 0},
+            "used_this_month": {"type": "integer", "minimum": 0},
+            "rollback_used": {"type": "integer", "minimum": 0},
+            "budget_reset_day": {"type": "integer", "minimum": 1, "maximum": 28}
+          }
+        },
+        "evolvable_points": {
+          "type": "array",
+          "description": "白名单：允许修改的 JSON Pointer 列表",
+          "items": {
+            "type": "object",
+            "required": ["point_id", "pointer"],
+            "properties": {
+              "point_id": {"type": "string"},
+              "pointer": {
+                "type": "string",
+                "pattern": "^/",
+                "description": "RFC 6901 JSON Pointer，例如 /evolvable_section/runtime_params/max_retry"
+              },
+              "type": {"type": "string"},
+              "allowed_ops": {
+                "type": "array",
+                "items": {
+                  "enum": ["SET", "APPEND", "REMOVE_BY_ID", "SET_ENABLED"]
+                }
+              },
+              "range": {
+                "type": "array",
+                "description": "[min, max]，仅对数值类型有效"
+              },
+              "max_length": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "数组最大长度"
+              }
+            }
+          }
+        },
+        "quick_fix_rules": {
+          "type": "array",
+          "description": "快速通道规则（无 LLM 调用）",
+          "items": {
+            "type": "object",
+            "required": ["id", "condition", "action"],
+            "properties": {
+              "id": {"type": "string"},
+              "condition": {
+                "type": "string",
+                "description": "条件表达式，如 last_5_runs.timeout_count >= 3"
+              },
+              "action": {
+                "type": "object",
+                "description": "匹配后执行的操作原语"
+              }
+            }
+          }
+        }
+      }
+    },
+    "evolvable_section": {
+      "type": "object",
+      "properties": {
+        "runtime_params": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "运行时参数（如 max_retry、timeout_seconds）"
+        },
+        "extend_prompts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["prompt_id", "content", "source"],
+            "properties": {
+              "prompt_id": {"type": "string"},
+              "content": {"type": "string", "maxLength": 500},
+              "source": {
+                "enum": ["manual", "absorbed", "auto"],
+                "description": "manual=人工写入；absorbed=跨技能吸收；auto=自动生成"
+              },
+              "source_skill_id": {"type": "string"},
+              "absorbed_at": {"type": "string", "format": "date-time"},
+              "evidence_log_ids": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "enabled": {"type": "boolean", "default": true}
+            }
+          }
+        },
+        "error_handlers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["match_code", "action"],
+            "properties": {
+              "match_code": {"type": "string"},
+              "action": {"type": "string"},
+              "priority": {"type": "integer"},
+              "enabled": {"type": "boolean", "default": true}
+            }
+          }
+        },
+        "extra_tools": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["tool_name", "spec"],
+            "properties": {
+              "tool_name": {"type": "string"},
+              "spec": {"type": "object"},
+              "require_gray": {"type": "boolean", "default": true},
+              "evidence_log_ids": {
+                "type": "array",
+                "items": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

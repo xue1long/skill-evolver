@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://claude.local/schemas/audit_log.json",
+  "title": "Audit Log",
+  "description": "审计日志条目；记录所有 evolve / rollback / absorb / archive 操作的完整轨迹",
+  "type": "object",
+  "required": ["time", "skill_id", "iter_id", "action"],
+  "properties": {
+    "time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "skill_id": {
+      "type": "string"
+    },
+    "iter_id": {
+      "type": "string",
+      "pattern": "^iter_[0-9]{14}_[0-9]{4}$",
+      "description": "格式: iter_YYYYMMDDHHMMSS_NNNN"
+    },
+    "action": {
+      "enum": ["evolve", "rollback", "absorb", "archive"],
+      "description": "操作类型"
+    },
+    "op": {
+      "type": "string",
+      "description": "具体操作原语描述（如 SET /evolvable_section/runtime_params/timeout_seconds = 78）"
+    },
+    "before_snapshot_path": {
+      "type": "string",
+      "description": "操作前快照路径（相对 skill-evolver/resources/snapshots/）"
+    },
+    "after_snapshot_path": {
+      "type": "string",
+      "description": "操作后快照路径"
+    },
+    "evidence_log_ids": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "触发此次操作的证据日志 ID"
+    },
+    "result": {
+      "enum": ["success", "failure", "rolled_back"],
+      "description": "操作结果；rolled_back 表示失败后已回滚"
+    },
+    "error_code": {
+      "type": "string",
+      "description": "标准化错误码（A0x 解析 / B0x 权限 / C0x 参数 / D0x 执行 / E0x 校验 / F0x 验证 / G0x 熔断）"
+    }
+  },
+  "additionalProperties": false
+}

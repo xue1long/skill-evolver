@@ -1,0 +1,38 @@
+[
+  {
+    "case_id": "tc_normal_light",
+    "skill_id": "auto_ppt_builder",
+    "input": {"outline": "# Title\n## Slide 1\n## Slide 2", "theme": "light"},
+    "expected": {
+      "status": "success",
+      "output_contains": ["<!DOCTYPE html>", "Title", "Slide 1"],
+      "max_duration_ms": 5000
+    },
+    "source": "manual",
+    "last_passed": true
+  },
+  {
+    "case_id": "tc_normal_dark",
+    "skill_id": "auto_ppt_builder",
+    "input": {"outline": "# Dark\n## A\n## B\n## C", "theme": "dark"},
+    "expected": {
+      "status": "success",
+      "output_contains": ["<!DOCTYPE html>", "Dark"],
+      "max_duration_ms": 5000
+    },
+    "source": "manual",
+    "last_passed": true
+  },
+  {
+    "case_id": "tc_edge_no_slides",
+    "skill_id": "auto_ppt_builder",
+    "input": {"outline": "# Title only"},
+    "expected": {
+      "status": "success",
+      "output_contains": ["<!DOCTYPE html>", "Title"],
+      "max_duration_ms": 3000
+    },
+    "source": "manual",
+    "last_passed": true
+  }
+]

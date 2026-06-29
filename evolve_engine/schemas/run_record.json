@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://claude.local/schemas/run_record.json",
+  "title": "Run Record",
+  "description": "单次 Skill 调用的监控日志条目（每行一个 JSON 对象，JSONL 格式）",
+  "type": "object",
+  "required": ["record_id", "skill_id", "timestamp", "status"],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "pattern": "^rec_[0-9]{14}_[a-f0-9]{6}$",
+      "description": "格式: rec_YYYYMMDDHHMMSS_xxxxxx（前 6 位 md5）"
+    },
+    "skill_id": {
+      "type": "string",
+      "description": "被调用的 Skill ID"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC 时间"
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "执行耗时（毫秒）"
+    },
+    "input_hash": {
+      "type": "string",
+      "description": "输入数据的 SHA256 前 16 位"
+    },
+    "output_hash": {
+      "type": "string",
+      "description": "输出数据的 SHA256 前 16 位"
+    },
+    "status": {
+      "enum": ["success", "failure", "timeout", "exception"],
+      "description": "执行结果状态"
+    },
+    "error_code": {
+      "type": "string",
+      "description": "标准化错误码（参见 audit_log.json 的 error_code 命名空间）"
+    },
+    "error_msg": {
+      "type": "string",
+      "description": "错误描述"
+    },
+    "reasoning_chain": {
+      "type": "string",
+      "description": "从 LLM 响应中提取的 <thinking> 标签内容"
+    },
+    "token_usage": {
+      "type": "object",
+      "properties": {
+        "input": {"type": "integer", "minimum": 0},
+        "output": {"type": "integer", "minimum": 0}
+      },
+      "description": "Token 消耗统计"
+    },
+    "user_feedback": {
+      "type": "object",
+      "properties": {
+        "rating": {"enum": [1, 2, 3, 4, 5]},
+        "comment": {"type": "string"}
+      },
+      "description": "用户显式反馈（可选）"
+    }
+  },
+  "additionalProperties": false
+}

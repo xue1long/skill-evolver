@@ -1,0 +1,47 @@
+meta:
+  skill_id: auto_ppt_builder
+  schema_version: "1.0"
+  skill_version: 1.0.0
+  evolve_enabled: true
+  freeze_threshold: 0.85
+  evolution_budget:
+    monthly_limit: 10
+    rollback_limit: 3
+    used_this_month: 0
+    rollback_used: 0
+    budget_reset_day: 1
+  evolvable_points:
+    - point_id: p1
+      pointer: "/evolvable_section/runtime_params/max_retry"
+      type: "integer"
+      allowed_ops: ["SET"]
+      range: [1, 10]
+    - point_id: p2
+      pointer: "/evolvable_section/runtime_params/timeout_seconds"
+      type: "integer"
+      allowed_ops: ["SET"]
+      range: [30, 300]
+    - point_id: p3
+      pointer: "/evolvable_section/extend_prompts"
+      type: "array"
+      allowed_ops: ["APPEND", "REMOVE_BY_ID", "SET_ENABLED"]
+      max_length: 20
+  quick_fix_rules:
+    - id: qf1
+      condition: "last_5_runs.timeout_count >= 3"
+      action:
+        op: "SET"
+        pointer: "/evolvable_section/runtime_params/timeout_seconds"
+        value: "current * 1.3, capped at 300"
+    - id: qf2
+      condition: "last_10_runs.success_rate >= 0.95 AND max_retry > 1"
+      action:
+        op: "SET"
+        pointer: "/evolvable_section/runtime_params/max_retry"
+        value: "current - 1"
+evolvable_section:
+  runtime_params:
+    max_retry: 3
+    timeout_seconds: 60
+  extend_prompts: []
+  error_handlers: []
